@@ -359,6 +359,7 @@ html[${DRAG_ROOT_ATTRIBUTE}] .dsh-mpo-rail {
 .dsh-mpo-note { color: var(--dsw-alias-state-warn-label); }
 .dsh-mpo-notice { color: var(--dsw-alias-state-success-primary); }
 .dsh-mpo-notice.is-error { color: var(--dsw-alias-state-error-primary); }
+.dsh-mpo-notice:empty { display: none; }
 .dsh-mpo-reset {
   flex: none;
   box-sizing: border-box;
@@ -517,7 +518,9 @@ html[${DRAG_ROOT_ATTRIBUTE}] .dsh-mpo-rail {
         // order this page already showed: keep it until the Host answers again.
         const saved = ready ? decodeOrder(snapshot.value) : state.saved
         if (!orderEquals(state.saved, saved)) publish({ saved })
-        applyOrder()
+        // A host refresh must not move rows under an in-flight drag; the drop
+        // (or its cancellation) applies the freshest snapshot when it settles.
+        if (drag === null) applyOrder()
         syncAffordance()
       }
 
@@ -679,7 +682,8 @@ html[${DRAG_ROOT_ATTRIBUTE}] .dsh-mpo-rail {
         if (!state.ready || !state.writable || delta === 0) return
         const row = rowOf(providerId)
         if (row === null || row.parentElement === null) return
-        const order = visualRows(row.parentElement)
+        const parent = row.parentElement
+        const order = visualRows(parent)
           .map(element => rows.get(element))
           .filter(id => typeof id === 'string' && !isPinnedProvider(id))
         const from = order.indexOf(providerId)
@@ -687,7 +691,10 @@ html[${DRAG_ROOT_ATTRIBUTE}] .dsh-mpo-rail {
         if (from < 0 || to < 0 || to >= order.length) return
         const [moved] = order.splice(from, 1)
         order.splice(to, 0, moved)
-        commit(order, t('moved', { position: to + 1, total: order.length }))
+        // Report the position the user sees, pinned rows included.
+        const all = domRows(parent)
+        const pinned = all.filter(element => isPinnedProvider(rows.get(element))).length
+        commit(order, t('moved', { position: pinned + to + 1, total: all.length }))
       }
 
       /* ---------------- drag ---------------- */
@@ -839,7 +846,11 @@ html[${DRAG_ROOT_ATTRIBUTE}] .dsh-mpo-rail {
         stopListening()
         releaseCapture(finished)
         clearDragMarks(finished)
-        if (!finished.active) return
+        if (!finished.active) {
+          // A plain press: re-apply what the host may have pushed meanwhile.
+          applyOrder()
+          return
+        }
         const others = finished.order.filter(row => row !== finished.row)
         const order = others.map(row => rows.get(row)).filter(id => typeof id === 'string')
         const insertAt = Math.max(0, Math.min(finished.insertIndex, order.length))
@@ -848,7 +859,11 @@ html[${DRAG_ROOT_ATTRIBUTE}] .dsh-mpo-rail {
         // A press that passed the threshold but landed back in its own slot is
         // not an edit: skip the write, its notice, and the page refresh.
         if (orderEquals(order, current)) return
-        commit(order)
+        // Report the position the user sees, pinned rows included.
+        const parent = finished.row.parentElement
+        const all = parent === null ? [] : domRows(parent)
+        const pinned = all.filter(element => isPinnedProvider(rows.get(element))).length
+        commit(order, t('moved', { position: pinned + insertAt + 1, total: all.length }))
       }
 
       function cancelDrag() {
@@ -858,6 +873,8 @@ html[${DRAG_ROOT_ATTRIBUTE}] .dsh-mpo-rail {
         stopListening()
         releaseCapture(finished)
         clearDragMarks(finished)
+        // The host snapshot may have moved while the gesture was alive.
+        applyOrder()
       }
 
       /** Start one row drag from a pointer press that already passed its gate. */
