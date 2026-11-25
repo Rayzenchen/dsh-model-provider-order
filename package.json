@@ -1,0 +1,78 @@
+{
+  "name": "@local/dsh-model-provider-order",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Reorder the providers on Settings -> Models by dragging a provider's name row; the same order reaches the composer's model menu and the /model popup, with DeepSeek Account and DeepSeek pinned by DSH.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "dsh",
+    "cordis",
+    "models",
+    "providers",
+    "reorder",
+    "drag-and-drop",
+    "settings",
+    "chat-ui",
+    "web-ui",
+    "plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rayzenchen/dsh-model-provider-order.git"
+  },
+  "homepage": "https://github.com/Rayzenchen/dsh-model-provider-order#readme",
+  "bugs": {
+    "url": "https://github.com/Rayzenchen/dsh-model-provider-order/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.3 <0.3.0",
+    "node": ">=20"
+  },
+  "scripts": {
+    "verify": "node --check index.js && node --check client.js && node tools/verify-core.mjs"
+  },
+  "meta": {
+    "title": "模型提供商拖动排序",
+    "description": "在「设置 → 模型」里按住写着提供商名字的那一行上下拖动，就能调整提供商顺序，把常用的排到最上面；卡片之间会出现一条蓝线标出落点，拖到列表边缘会自动滚动。DeepSeek 账号和 DeepSeek 官方按 DSH 设计固定在最上两行、不可拖动，其余提供商可随意排序；同一个顺序会同步到会话框的模型菜单和 /model 弹窗，两边与设置页完全一致。也可以聚焦卡片左下角的拖动钮后用 ↑/↓ 移动，按 Esc 可取消拖动；页面底部的「恢复默认顺序」一键还原。顺序写在当前 profile 的配置里，重启 DSH 后仍生效；排序只改变显示顺序，不动任何提供商设置、密钥和模型列表，也不改变 Tab 焦点顺序与读屏顺序。"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "tools/*.mjs",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-models"
+      ]
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.19.0"
+  }
+}

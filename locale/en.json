@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Provider drag order",
+    "description": "Reorder the providers on Settings → Models by dragging the row that carries a provider's name: a blue line between cards marks where it will land, and dragging near the list's edge scrolls it. DeepSeek Account and DeepSeek are fixed in the first two rows by DSH's own design and cannot be dragged; every other provider is yours to arrange, and the same order reaches the composer's model menu and the /model popup so both lists match the Settings page. Focus the grip in a card's lower-left corner to move a provider with ↑/↓, or press Escape to cancel a drag; Reset order at the bottom restores the shipped order. The order is saved in this profile's configuration and survives restarts; it only changes display order — provider settings, keys and model lists are untouched, and the Tab/reader order stays the shipped one.",
+    "detail": "docs/DETAIL.md"
+  }
+}

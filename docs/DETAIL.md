@@ -1,0 +1,1 @@
+![Reordering the provider cards on Settings → Models: the top two rows (DeepSeek Account and DeepSeek) show a lock and cannot be dragged, while the dragged card is dimmed and a blue line marks where it will land](preview.svg)

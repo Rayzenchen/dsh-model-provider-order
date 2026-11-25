@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <!-- Reorder as a vertical list: three provider rows, the top one accented,
+       with an up arrow marking "move this row upward". -->
+  <rect x="7" y="9" width="14" height="4.5" rx="2.25" fill="#247BBF"/>
+  <rect x="7" y="16" width="14" height="4.5" rx="2.25" fill="#A8B3C2"/>
+  <rect x="7" y="23" width="14" height="4.5" rx="2.25" fill="#A8B3C2"/>
+  <path d="M26.5 22.5V12.5M23 16L26.5 12.5L30 16" fill="none" stroke="#247BBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

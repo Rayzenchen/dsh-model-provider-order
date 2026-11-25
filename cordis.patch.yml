@@ -1,0 +1,10 @@
+# Bundle patch for @local/dsh-model-provider-order.
+#
+# One Host row. It owns the durable provider order as the volatile Config field
+# `providerOrder`, which is what lets the browser half save the drag result
+# through the shared settings transport (instead of rewriting this file).
+# The two pinned DeepSeek rows are never stored here: the model picker fixes
+# them to its first two rows, and the Models page mirrors that pin.
+- insert:
+    - id: model-provider-order
+      name: '@local/dsh-model-provider-order'

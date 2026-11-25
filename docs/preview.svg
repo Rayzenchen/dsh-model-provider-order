@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" rx="20" fill="#F3F5F9"/>
+
+  <!-- Row 1: pinned provider (lock instead of a grip). -->
+  <rect x="170" y="38" width="300" height="50" rx="12" fill="#FFFFFF" stroke="#D3DBE6" stroke-width="1.5"/>
+  <g fill="none" stroke="#8A97A8" stroke-width="1.6" stroke-linecap="round">
+    <rect x="185" y="60" width="10" height="8" rx="2"/>
+    <path d="M187 60v-2.6a3 3 0 0 1 6 0V60"/>
+  </g>
+  <rect x="208" y="56" width="112" height="12" rx="6" fill="#D8E0EA"/>
+  <rect x="428" y="57" width="28" height="10" rx="5" fill="#E7EDF5"/>
+
+  <!-- Row 2: pinned provider. -->
+  <rect x="170" y="96" width="300" height="50" rx="12" fill="#FFFFFF" stroke="#D3DBE6" stroke-width="1.5"/>
+  <g fill="none" stroke="#8A97A8" stroke-width="1.6" stroke-linecap="round">
+    <rect x="185" y="118" width="10" height="8" rx="2"/>
+    <path d="M187 118v-2.6a3 3 0 0 1 6 0V118"/>
+  </g>
+  <rect x="208" y="114" width="96" height="12" rx="6" fill="#D8E0EA"/>
+  <rect x="428" y="115" width="28" height="10" rx="5" fill="#E7EDF5"/>
+
+  <!-- Insertion line in the gap: where the dragged card will land. -->
+  <rect x="170" y="158" width="300" height="2" rx="1" fill="#4176E6"/>
+
+  <!-- Row 3: the movable card being dragged, dimmed, with its grip. -->
+  <g opacity="0.55">
+    <rect x="170" y="166" width="300" height="50" rx="12" fill="#FFFFFF" stroke="#D3DBE6" stroke-width="1.5"/>
+    <g fill="#A8B3C2">
+      <circle cx="186" cy="186" r="1.6"/><circle cx="192" cy="186" r="1.6"/>
+      <circle cx="186" cy="191" r="1.6"/><circle cx="192" cy="191" r="1.6"/>
+      <circle cx="186" cy="196" r="1.6"/><circle cx="192" cy="196" r="1.6"/>
+    </g>
+    <rect x="208" y="185" width="124" height="12" rx="6" fill="#D8E0EA"/>
+    <rect x="428" y="186" width="28" height="10" rx="5" fill="#E7EDF5"/>
+  </g>
+
+  <!-- Row 4: the movable card that keeps its place. -->
+  <rect x="170" y="226" width="300" height="46" rx="12" fill="#FFFFFF" stroke="#D3DBE6" stroke-width="1.5"/>
+  <g fill="#A8B3C2">
+    <circle cx="186" cy="244" r="1.6"/><circle cx="192" cy="244" r="1.6"/>
+    <circle cx="186" cy="249" r="1.6"/><circle cx="192" cy="249" r="1.6"/>
+    <circle cx="186" cy="254" r="1.6"/><circle cx="192" cy="254" r="1.6"/>
+  </g>
+  <rect x="208" y="243" width="88" height="12" rx="6" fill="#D8E0EA"/>
+  <rect x="428" y="244" width="28" height="10" rx="5" fill="#E7EDF5"/>
+</svg>

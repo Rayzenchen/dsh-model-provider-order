@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ordre des fournisseurs par glisser",
+    "description": "Dans « Réglages → Modèles », faites glisser la ligne portant le nom du fournisseur pour réordonner la liste ; une ligne bleue entre les cartes indique où il atterrira et, près du bord de la liste, celle-ci défile automatiquement. DeepSeek Account et DeepSeek restent fixés dans les deux premières lignes (choix de DSH) et ne peuvent pas être déplacés ; les autres fournisseurs se réordonnent librement. Le même ordre s'applique au menu des modèles du champ de saisie et à la boîte /model : les deux listes correspondent à la page Réglages. Placez le focus sur la poignée en bas à gauche d'une carte et utilisez ↑/↓ pour déplacer au clavier, ou Échap pour annuler un glisser ; « Réinitialiser l'ordre » en bas de page rétablit l'ordre d'origine. L'ordre est enregistré dans la configuration du profil et survit aux redémarrages ; il ne change que l'affichage, pas les réglages, les clés ni les listes de modèles."
+  }
+}

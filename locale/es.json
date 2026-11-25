@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Orden de proveedores por arrastre",
+    "description": "En «Ajustes → Modelos», arrastra la fila con el nombre del proveedor para reordenar la lista; una línea azul entre las tarjetas marca dónde caerá y, cerca del borde de la lista, esta se desplaza sola. DeepSeek Account y DeepSeek quedan fijos en las dos primeras filas por diseño de DSH y no se pueden arrastrar; el resto de proveedores se ordena libremente. El mismo orden llega al menú de modelos del cuadro de mensaje y al diálogo /model, así que ambas listas coinciden con la página de Ajustes. Enfoca el tirador de la esquina inferior izquierda de una tarjeta y usa ↑/↓ para mover con el teclado, o Escape para cancelar el arrastre; «Restablecer orden» al pie restaura el orden original. Se guarda en la configuración del perfil y sobrevive a los reinicios; solo cambia el orden de visualización, no la configuración, las claves ni las listas de modelos."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Anbieter-Reihenfolge per Drag",
+    "description": "In «Einstellungen → Modelle» die Zeile mit dem Anbieternamen nach oben oder unten ziehen, um Anbieter zu sortieren; eine blaue Linie zwischen den Karten zeigt, wo der Anbieter landet, und am Listenrand scrollt die Liste mit. DeepSeek-Konto und DeepSeek bleiben laut DSH-Design in den ersten beiden Zeilen und lassen sich nicht ziehen; alle anderen Anbieter sind frei sortierbar. Dieselbe Reihenfolge gilt im Modellmenü des Eingabefelds und im /model-Dialog, sodass beide Listen mit der Einstellungsseite übereinstimmen. Fokus auf den Griff unten links in einer Karte und ↑/↓ zum Verschieben per Tastatur, Escape bricht einen Drag ab; «Reihenfolge zurücksetzen» am Seitenende stellt die Standardreihenfolge wieder her. Die Reihenfolge wird in der Profilkonfiguration gespeichert und übersteht Neustarts; sie ändert nur die Anzeige, keine Anbieter-Einstellungen, Schlüssel oder Modelllisten."
+  }
+}

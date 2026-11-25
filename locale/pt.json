@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ordenar provedores por arrastar",
+    "description": "Em «Configurações → Modelos», arraste a linha com o nome do provedor para reordenar a lista; uma linha azul entre os cartões mostra onde ele vai ficar e, perto da borda da lista, ela rola sozinha. DeepSeek Account e DeepSeek ficam fixos nas duas primeiras linhas por design do DSH e não podem ser arrastados; os demais provedores você ordena livremente. A mesma ordem chega ao menu de modelos do campo de mensagem e à janela /model, então as duas listas coincidem com a página de Configurações. Foque a alça no canto inferior esquerdo de um cartão e use ↑/↓ para mover pelo teclado, ou Esc para cancelar o arrasto; «Restaurar ordem» no rodapé volta à ordem original. A ordem fica salva na configuração do perfil e sobrevive a reinícios; ela só muda a exibição, não as configurações, chaves ou listas de modelos."
+  }
+}
