@@ -15,7 +15,7 @@
 
 ## 安装
 
-**要求**：DeepSeek Harness `0.2.2-rc.3` 或更新（清单里的 `engines.dsh` 声明了这个范围，
+**要求**：DeepSeek Harness `0.3.0-rc.2` 或更新（清单里的 `engines.dsh` 声明为 `^0.3.0-rc.2`，
 更老的版本会在安装时被拒绝）。纯 JavaScript，没有构建步骤。
 
 从 GitHub 安装（`v1.0.0` 是标签，也可以省略跟 `main`）：
@@ -89,11 +89,11 @@ DSH 里这两条链路本来是分开的：
 
 | 接缝 | 用途 |
 |---|---|
-| `settings.models.provider-card`（keyed，`entryKey = settingsNs`） | 每张提供商卡片里的扩展位：插件从这里拿到自己所在的 `<li>`，挂拖动与键盘手势 |
+| `settings.models.provider-card`（keyed，`entryKey = row.adapterNs`） | 每张提供商卡片里的扩展位：插件从这里拿到自己所在的 `<li>`，挂拖动与键盘手势 |
 | `settings.models.footer` | 页面底部的提示、状态行与「恢复默认顺序」 |
 | `ctx.configForms.get('model-provider-order')` | 读写本插件的 volatile Config 字段，走设置页同一套传输与版本栅栏 |
 | `ctx.modelDirectories` → `catalog.store` | 共享模型目录；重排其中的 `groups`，模型菜单与 `/model` 随之更新 |
-| 行的 `style.order` | 宿主 `.rows` 是 flex 列（`gap: 8px`），设置 `order` 即可改显示顺序 |
+| 行的 `style.order` | 宿主 `.rows` 是 flex 列（`gap: 12px`），设置 `order` 即可改显示顺序 |
 
 几个刻意的细节：
 
@@ -147,10 +147,10 @@ npm run verify
 
 | 项 | 值 |
 |---|---|
-| 声明支持 | DSH `>=0.2.2-rc.3 <0.3.0`（`engines.dsh`） |
-| 最近核对 | DSH `0.2.2-rc.5` |
+| 声明支持 | DSH `^0.3.0-rc.2`（`engines.dsh`） |
+| 最近核对 | DSH `0.3.0-rc.2` |
 | 设置页 | `settings.section` = `models`；子槽 `settings.models.provider-card`（keyed）、`settings.models.footer`（list） |
-| 卡片行 | 宿主的 `.rows`（flex 列，`gap: 8px`）与行 `<li>`；插件只写自己的 `style.order` |
+| 卡片行 | 宿主的 `.rows`（flex 列，`gap: 12px`）与行 `<li>`；插件只写自己的 `style.order` |
 | 设置传输 | `volatile` Config 字段经 `ctx.configForms` 读写，落在 profile 的 `cordis.patch.yml` |
 | 模型菜单 | `ctx.modelDirectories.catalog.store` 的 provider groups；钉住项由选择器 `orderModelProviders` 决定 |
 | 钉住的提供商 | `deepseek-account`、`deepseek-official` |

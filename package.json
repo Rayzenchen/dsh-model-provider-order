@@ -29,7 +29,7 @@
     "url": "https://github.com/Rayzenchen/dsh-model-provider-order/issues"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.3 <0.3.0",
+    "dsh": "^0.3.0-rc.2",
     "node": ">=20"
   },
   "scripts": {

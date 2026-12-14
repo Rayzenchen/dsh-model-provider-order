@@ -17,7 +17,7 @@ cards, keeping both lists on one rule.
 
 ## Install
 
-**Requirement**: DeepSeek Harness `0.2.2-rc.3` or newer (`engines.dsh` declares the range; older
+**Requirement**: DeepSeek Harness `0.3.0-rc.2` or newer (`engines.dsh` declares `^0.3.0-rc.2`; older
 versions refuse the install). Plain JavaScript, no build step.
 
 From GitHub (`v1.0.0` is the tag; you may track `main` instead):
@@ -89,11 +89,11 @@ It survives restarts and can be edited by hand. **Reset order** deletes the fiel
 
 | Seam | Purpose |
 |---|---|
-| `settings.models.provider-card` (keyed, `entryKey = settingsNs`) | Per-card extension seat; the plugin finds its own `<li>` from there and attaches drag/keyboard gestures |
+| `settings.models.provider-card` (keyed, `entryKey = row.adapterNs`) | Per-card extension seat; the plugin finds its own `<li>` from there and attaches drag/keyboard gestures |
 | `settings.models.footer` | Hint, status line and **Reset order** |
 | `ctx.configForms.get('model-provider-order')` | Reads and writes this plugin's volatile config field over the settings transport |
 | `ctx.modelDirectories` → `catalog.store` | Shared model catalogue; reordering `groups` updates the menu and `/model` |
-| Row `style.order` | The shipped `.rows` is a flex column (`gap: 8px`), so `order` changes what is shown |
+| Row `style.order` | The shipped `.rows` is a flex column (`gap: 12px`), so `order` changes what is shown |
 
 Deliberate details:
 
@@ -148,10 +148,10 @@ human look:
 
 | Item | Value |
 |---|---|
-| Declared support | DSH `>=0.2.2-rc.3 <0.3.0` (`engines.dsh`) |
-| Last checked | DSH `0.2.2-rc.5` |
+| Declared support | DSH `^0.3.0-rc.2` (`engines.dsh`) |
+| Last checked | DSH `0.3.0-rc.2` |
 | Settings page | `settings.section` = `models`; child seats `settings.models.provider-card` (keyed) and `settings.models.footer` (list) |
-| Card rows | Shipped `.rows` flex column (`gap: 8px`) and row `<li>`; the plugin only writes its own `style.order` |
+| Card rows | Shipped `.rows` flex column (`gap: 12px`) and row `<li>`; the plugin only writes its own `style.order` |
 | Settings transport | A `volatile` config field through `ctx.configForms`, persisted in the profile's `cordis.patch.yml` |
 | Model menu | Provider groups of `ctx.modelDirectories.catalog.store`; the pinned pair is decided by the picker's `orderModelProviders` |
 | Pinned providers | `deepseek-account`, `deepseek-official` |

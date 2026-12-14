@@ -62,9 +62,9 @@ check('manifest: identity', () => {
 })
 
 check('manifest: engines match the checked DSH release', () => {
-  assert.equal(manifest.engines.dsh, '>=0.2.2-rc.3 <0.3.0')
+  assert.equal(manifest.engines.dsh, '^0.3.0-rc.2')
   assert.equal(manifest.engines.node, '>=20')
-  assert.equal(manifest.engines.dsh.includes('0.2.2'), true)
+  assert.equal(manifest.engines.dsh.includes('0.3.0-rc.2'), true)
 })
 
 check('manifest: repository points at the published home', () => {
