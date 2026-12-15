@@ -20,10 +20,10 @@ cards, keeping both lists on one rule.
 **Requirement**: DeepSeek Harness `0.3.0-rc.2` or newer (`engines.dsh` declares `^0.3.0-rc.2`; older
 versions refuse the install). Plain JavaScript, no build step.
 
-From GitHub (`v1.0.0` is the tag; you may track `main` instead):
+From GitHub (`v1.0.1` is the tag; you may track `main` instead):
 
 ```sh
-dsh plugin --profile <profile> add github:Rayzenchen/dsh-model-provider-order#v1.0.0
+dsh plugin --profile <profile> add github:Rayzenchen/dsh-model-provider-order#v1.0.1
 ```
 
 From a local directory:

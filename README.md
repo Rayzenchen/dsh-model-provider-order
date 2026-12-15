@@ -18,10 +18,10 @@
 **要求**：DeepSeek Harness `0.3.0-rc.2` 或更新（清单里的 `engines.dsh` 声明为 `^0.3.0-rc.2`，
 更老的版本会在安装时被拒绝）。纯 JavaScript，没有构建步骤。
 
-从 GitHub 安装（`v1.0.0` 是标签，也可以省略跟 `main`）：
+从 GitHub 安装（`v1.0.1` 是标签，也可以省略跟 `main`）：
 
 ```sh
-dsh plugin --profile <profile> add github:Rayzenchen/dsh-model-provider-order#v1.0.0
+dsh plugin --profile <profile> add github:Rayzenchen/dsh-model-provider-order#v1.0.1
 ```
 
 从本地目录安装：

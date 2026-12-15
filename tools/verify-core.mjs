@@ -55,7 +55,7 @@ const manifest = JSON.parse(read('package.json'))
 
 check('manifest: identity', () => {
   assert.equal(manifest.name, '@local/dsh-model-provider-order')
-  assert.equal(manifest.version, '1.0.0')
+  assert.equal(manifest.version, '1.0.1')
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.license, 'MIT')
   assert.equal(manifest.private, true)
@@ -221,16 +221,16 @@ checkSvg('docs/preview.svg', { width: '640', height: '300', viewBox: '0 0 640 30
 check('README: both languages document install and limits', () => {
   for (const file of ['README.md', 'README.en.md']) {
     const text = read(file)
-    assert.match(text, /github:Rayzenchen\/dsh-model-provider-order#v1\.0\.0/)
+    assert.match(text, /github:Rayzenchen\/dsh-model-provider-order#v1\.0\.1/)
     assert.match(text, /MIT/)
     assert.match(text, /providerOrder/)
     assert.match(text, /DeepSeek/)
   }
 })
 
-check('CHANGELOG: latest entry is 1.0.0', () => {
+check('CHANGELOG: latest entry is 1.0.1', () => {
   const changelog = read('CHANGELOG.md')
-  assert.match(changelog, /^## \[1\.0\.0\]/m)
+  assert.match(changelog, /^## \[1\.0\.1\]/m)
 })
 
 /* ------------------------------------------------------------------ *
